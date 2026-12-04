@@ -1,0 +1,43 @@
+### Ekstensi VS Code "REST Client" - klik "Send Request" di atas tiap request
+
+### 1. GET semua
+GET http://localhost:3000/api/items
+
+### 2. GET by id
+GET http://localhost:3000/api/items/1
+
+### 3. POST
+POST http://localhost:3000/api/items
+Content-Type: application/json
+
+{ "nama": "Keyboard", "harga": 300000, "kategori": "elektronik", "stok": 15 }
+
+### 4. PUT
+PUT http://localhost:3000/api/items/1
+Content-Type: application/json
+
+{ "harga": 7500000 }
+
+### 5. DELETE
+DELETE http://localhost:3000/api/items/2
+
+### Bonus: filter + sort + pagination
+GET http://localhost:3000/api/items?kategori=elektronik&sort=-harga&page=1&limit=5
+
+### Bonus: pencarian
+GET http://localhost:3000/api/items?q=ku&minHarga=1000000
+
+### Bonus: statistik
+GET http://localhost:3000/api/items/stats
+
+### Uji error: validasi (400)
+POST http://localhost:3000/api/items
+Content-Type: application/json
+
+{ "nama": "A", "harga": -5 }
+
+### Uji error: id tidak ada (404)
+GET http://localhost:3000/api/items/999
+
+### Uji error: id bukan angka (400)
+GET http://localhost:3000/api/items/abc
